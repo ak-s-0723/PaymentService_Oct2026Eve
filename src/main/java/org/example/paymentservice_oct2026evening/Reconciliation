@@ -1,0 +1,10 @@
+2 Reconciliation ways of doing Refund
+
+1. CRON Job at PaymentService side which will run once in 24 hours and it will look
+for all payments with Pending status in DB and then ask PG for status
+If there is discrepancy , then Payment Service will issue refund
+
+2. Another webhook API which will be triggered by PG every week and it will be
+sending summary of all payments with status happened over last week and then
+PaymentService will compare status of every payment in that summary to its DB
+If there is a discrepancy, there Payment Service will issue refund.
